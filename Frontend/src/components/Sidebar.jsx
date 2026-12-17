@@ -70,7 +70,7 @@ const Sidebar = () => {
         </nav>
 
         {/* USER PROFILE SECTION */}
-        <Link to="/onboarding" className="p-4 border-t border-base-300 mt-auto mb-auto hover:bg-base-300 transition-colors cursor-pointer block">
+        <Link to="/onboarding" className="p-4 border-t border-base-300 mt-auto hover:bg-base-300 transition-colors cursor-pointer block">
           <div className="flex items-center gap-3">
             <div className="avatar">
               <div className="w-10 rounded-full">

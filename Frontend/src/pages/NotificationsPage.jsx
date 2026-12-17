@@ -50,19 +50,19 @@ const NotificationsPage = () => {
                       className="card bg-base-200 shadow-sm hover:shadow-md transition-shadow"
                     >
                       <div className="card-body p-4">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                           <div className="flex items-center gap-3">
                             <div className="avatar w-14 h-14 rounded-full bg-base-300">
-                              <img src={request.sender.profilePic?.includes('avatar.iran.liara.run') || !request.sender.profilePic ? `https://ui-avatars.com/api/?name=${encodeURIComponent(request.sender.fullName || 'User')}&background=random` : request.sender.profilePic} alt={request.sender.fullName} />
+                              <img src={request.sender?.profilePic?.includes('avatar.iran.liara.run') || !request.sender?.profilePic ? `https://ui-avatars.com/api/?name=${encodeURIComponent(request.sender?.fullName || 'User')}&background=random` : request.sender.profilePic} alt={request.sender?.fullName || "User"} />
                             </div>
                             <div>
-                              <h3 className="font-semibold">{request.sender.fullName}</h3>
+                              <h3 className="font-semibold">{request.sender?.fullName || "Unknown User"}</h3>
                               <div className="flex flex-wrap gap-1.5 mt-1">
                                 <span className="badge badge-secondary badge-sm">
-                                  Native: {capitialize(request.sender.nativeLanguage)}
+                                  Native: {capitialize(request.sender?.nativeLanguage || "")}
                                 </span>
                                 <span className="badge badge-outline badge-sm">
-                                  Learning: {capitialize(request.sender.learningLanguage)}
+                                  Learning: {capitialize(request.sender?.learningLanguage || "")}
                                 </span>
                               </div>
                             </div>
@@ -98,14 +98,14 @@ const NotificationsPage = () => {
                         <div className="flex items-start gap-3">
                           <div className="avatar mt-1 size-10 rounded-full">
                             <img
-                              src={notification.recipient.profilePic?.includes('avatar.iran.liara.run') || !notification.recipient.profilePic ? `https://ui-avatars.com/api/?name=${encodeURIComponent(notification.recipient.fullName || 'User')}&background=random` : notification.recipient.profilePic}
-                              alt={notification.recipient.fullName}
+                              src={notification.recipient?.profilePic?.includes('avatar.iran.liara.run') || !notification.recipient?.profilePic ? `https://ui-avatars.com/api/?name=${encodeURIComponent(notification.recipient?.fullName || 'User')}&background=random` : notification.recipient.profilePic}
+                              alt={notification.recipient?.fullName || "User"}
                             />
                           </div>
                           <div className="flex-1">
-                            <h3 className="font-semibold">{notification.recipient.fullName}</h3>
+                            <h3 className="font-semibold">{notification.recipient?.fullName || "Unknown User"}</h3>
                             <p className="text-sm my-1">
-                              {notification.recipient.fullName} accepted your friend request
+                              {notification.recipient?.fullName || "Someone"} accepted your friend request
                             </p>
                             <p className="text-xs flex items-center opacity-70">
                               <ClockIcon className="h-3 w-3 mr-1" />
